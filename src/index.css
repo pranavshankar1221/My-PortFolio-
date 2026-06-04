@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6366F1;
+  --color-primary-light: #818CF8;
+  --color-primary-dark: #4F46E5;
+  
+  --color-secondary: #8B5CF6;
+  --color-secondary-light: #A78BFA;
+  --color-secondary-dark: #7C3AED;
+  
+  --color-accent: #A855F7;
+  --color-accent-light: #C084FC;
+  --color-accent-dark: #9333EA;
+  
+  --color-bgLight: #F8FAFC;
+  --color-bgDark: #0F172A;
+
+  --animate-gradient-x: gradient-x 15s ease infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes gradient-x {
+    0%, 100% {
+      background-size: 200% 200%;
+      background-position: left center;
+    }
+    50% {
+      background-size: 200% 200%;
+      background-position: right center;
+    }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  body {
+    @apply transition-colors duration-300 antialiased font-sans text-slate-600 dark:text-slate-300 bg-[#F8FAFC] dark:bg-[#0F172A];
+  }
+}
+
+/* Custom premium utility styles */
+.glass-effect {
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+.dark .glass-effect {
+  background-color: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(30, 41, 59, 0.5);
+}
+
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(226, 232, 240, 0.3);
+}
+
+.dark .glass-card {
+  background-color: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(51, 65, 85, 0.3);
+}
+
+/* Glow effects */
+.glow-primary {
+  box-shadow: 0 0 40px -5px rgba(99, 102, 241, 0.15);
+}
+.glow-secondary {
+  box-shadow: 0 0 40px -5px rgba(139, 92, 246, 0.15);
+}
+.glow-accent {
+  box-shadow: 0 0 40px -5px rgba(168, 85, 247, 0.15);
+}
+
+.dark .glow-primary {
+  box-shadow: 0 0 50px -10px rgba(99, 102, 241, 0.3);
+}
+.dark .glow-secondary {
+  box-shadow: 0 0 50px -10px rgba(139, 92, 246, 0.3);
+}
+.dark .glow-accent {
+  box-shadow: 0 0 50px -10px rgba(168, 85, 247, 0.3);
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.4);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 0.6);
+}
+
+html {
+  scroll-behavior: smooth;
+}

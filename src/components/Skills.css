@@ -1,0 +1,108 @@
+/* Skills.css - Light theme, minimal professional design */
+/* Section */
+.tech-section {
+  padding: 5rem 0;
+  background-color: #ffffff; /* white background */
+}
+
+/* Container for title and subtitle */
+.tech-container {
+  max-width: 960px;
+  margin: 0 auto 2rem auto;
+  text-align: center;
+}
+
+.tech-title {
+  font-size: 2.25rem; /* 36px */
+  font-weight: 800;
+  color: #111827; /* very dark gray */
+  margin-bottom: 0.5rem;
+}
+
+.tech-subtitle {
+  font-size: 1rem;
+  color: #4b5563; /* gray-600 */
+  line-height: 1.5;
+}
+
+/* Filter bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px; /* pill */
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid #d1d5db; /* gray-300 */
+  background: #ffffff;
+  color: #374151; /* gray-700 */
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filter-btn:hover {
+  background: #f3f4f6; /* gray-100 */
+}
+
+.filter-btn.active {
+  background: linear-gradient(to right, #6366f1, #7c3aed); /* indigo to purple gradient */
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* Tech grid */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .tech-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .tech-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.tech-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 0.75rem; /* rounded-xl */
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tech-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.tech-icon {
+  font-size: 2rem; /* increase icon size */
+  color: #6366f1; /* indigo-500 */
+}
+
+.tech-name {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #111827;
+  text-align: center;
+}
