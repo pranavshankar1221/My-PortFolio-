@@ -1,10 +1,40 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { certifications } from '../data/certifications';
-import { Award, ShieldAlert, ShieldCheck, CheckCircle2, Terminal, Cloud, ExternalLink } from 'lucide-react';
+import { Award, ShieldCheck, CheckCircle2, Terminal, Cloud, ExternalLink, Building2 } from 'lucide-react';
+
+const OracleLogo = () => (
+  <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.4">
+    <rect x="3" y="7" width="18" height="10" rx="5" />
+  </svg>
+);
+
+const TataLogo = () => (
+  <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
+    <path d="M4 6h16v2.6h-6.6V18h-2.8V8.6H4V6z" />
+  </svg>
+);
 
 const getCertIcon = (iconName) => {
   switch (iconName) {
+    case 'Oracle':
+      return (
+        <div className="p-3.5 rounded-2xl bg-[#F80000]/10 text-[#F80000] dark:bg-[#F80000]/15">
+          <OracleLogo />
+        </div>
+      );
+    case 'Tata':
+      return (
+        <div className="p-3.5 rounded-2xl bg-[#0066B2]/10 text-[#0066B2] dark:bg-[#0066B2]/20 dark:text-[#38BDF8]">
+          <TataLogo />
+        </div>
+      );
+    case 'CCARF':
+      return (
+        <div className="p-3.5 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
+          <ShieldCheck className="h-6 w-6" />
+        </div>
+      );
     case 'A':
       return (
         <div className="p-3.5 rounded-2xl bg-[#FF9900]/10 text-[#FF9900]">
@@ -97,30 +127,33 @@ const Certifications = () => {
                 </div>
 
                 {/* Certification Title & Issuer */}
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug group-hover:text-primary transition-colors">
                     {cert.title}
                   </h3>
-                  <p className="text-xs font-semibold text-slate-450">
-                    {cert.issuer}
+                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    <Building2 className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
+                    <span>{cert.issuer}</span>
                   </p>
                 </div>
               </div>
 
-              {/* Bottom Credential ID and Link */}
-              <div className="mt-6 pt-4 border-t border-slate-200/35 dark:border-slate-850 flex items-center justify-between">
-                <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500">
-                  ID: {cert.credentialId}
+              {/* Bottom Credential / Badge and Optional Verify Link */}
+              <div className="mt-6 pt-4 border-t border-slate-200/40 dark:border-slate-800/60 flex items-center justify-between">
+                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  {cert.credentialId ? `ID: ${cert.credentialId}` : cert.badge || 'Verified Credential'}
                 </span>
-                <a
-                  href={cert.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center space-x-1 text-xs font-bold text-primary hover:text-secondary transition-colors"
-                >
-                  <span>Verify</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+                {cert.link && (
+                  <a
+                    href={cert.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center space-x-1 text-xs font-bold text-primary hover:text-secondary transition-colors"
+                  >
+                    <span>Verify</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
               </div>
 
             </motion.div>

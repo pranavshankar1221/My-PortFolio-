@@ -48,12 +48,12 @@ export const openSourceContributions = [
   },
   {
     id: 3,
-    title: "Improved OpenAPI Schema Generation",
-    repo: "fastapi/fastapi",
-    pr: "#9843",
-    description: "Resolved schema nesting issues for custom Pydantic models when generating nested AI routing schemas.",
-    tech: ["Python", "FastAPI", "Pydantic"],
-    link: "https://github.com/fastapi/fastapi"
+    title: "Qwen Code CLI Contribution (v0.28.0)",
+    repo: "QwenLM/qwen-code",
+    pr: "#16622",
+    description: "Contributed to Qwen Code, an open-source terminal AI coding agent, with PR #16622 merged and highlighted in the v0.28.0 release.",
+    tech: ["TypeScript", "Node.js", "AI Agents"],
+    link: "https://github.com/QwenLM/qwen-code/pull/16622"
   }
 ];
 

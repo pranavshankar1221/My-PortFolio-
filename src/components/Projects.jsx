@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { projects, openSourceContributions } from '../data/projects';
 import { ExternalLink, Brain, ScanLine, Bot, ShoppingBag, FileText, Globe, GitPullRequest } from 'lucide-react';
@@ -93,6 +93,13 @@ const getProjectVisual = (id) => {
 };
 
 const Projects = () => {
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const categories = ['All', ...new Set(projects.map((p) => p.category))];
+  const filteredProjects =
+    selectedCategory === 'All'
+      ? projects
+      : projects.filter((p) => p.category === selectedCategory);
+
   return (
     <section id="projects" className="py-20 relative overflow-hidden">
       {/* Ambient backgrounds */}
@@ -118,11 +125,31 @@ const Projects = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full"
           />
+
+          {/* Category Filter Pills */}
+          {categories.length > 2 && (
+            <div className="flex flex-wrap justify-center gap-2 mt-8">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                    selectedCategory === cat
+                      ? 'bg-gradient-to-r from-primary to-secondary text-white shadow-md shadow-primary/20'
+                      : 'glass-effect text-slate-600 dark:text-slate-300 hover:text-primary'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Projects Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, idx) => (
+          {filteredProjects.map((project, idx) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 40 }}
@@ -157,7 +184,7 @@ const Projects = () => {
                   {project.tech.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-0.5 text-[11px] font-semibold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-650 dark:text-slate-350"
+                      className="px-2.5 py-0.5 text-[11px] font-semibold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
                     >
                       {tag}
                     </span>
@@ -166,7 +193,7 @@ const Projects = () => {
               </div>
 
               {/* Card footer buttons */}
-              <div className="px-6 pb-6 pt-2 border-t border-slate-200/10 dark:border-slate-850 flex items-center justify-between">
+              <div className="px-6 pb-6 pt-3 border-t border-slate-200/40 dark:border-slate-800/60 flex items-center justify-between">
                 <a
                   href={project.github}
                   target="_blank"
@@ -176,15 +203,17 @@ const Projects = () => {
                   <Github className="h-4 w-4" />
                   <span>GitHub</span>
                 </a>
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center space-x-1.5 text-xs font-semibold text-primary hover:text-secondary transition-colors duration-200"
-                >
-                  <span>Live Demo</span>
-                  <ExternalLink className="h-4 w-4" />
-                </a>
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center space-x-1.5 text-xs font-semibold text-primary hover:text-secondary transition-colors duration-200"
+                  >
+                    <span>Live Demo</span>
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                )}
               </div>
 
             </motion.div>
@@ -250,7 +279,7 @@ const Projects = () => {
                   {contrib.tech.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-0.5 text-[11px] font-semibold rounded-md bg-slate-100 dark:bg-slate-850 text-slate-650 dark:text-slate-350"
+                      className="px-2.5 py-0.5 text-[11px] font-semibold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
                     >
                       {tag}
                     </span>

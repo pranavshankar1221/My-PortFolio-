@@ -48,16 +48,7 @@ const Hero = () => {
             animate="visible"
             className="lg:col-span-7 flex flex-col justify-center space-y-8"
           >
-            {/* Status Badge */}
-            <motion.div variants={itemVariants} className="self-start">
-              <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold glass-effect border border-slate-200/60 dark:border-slate-800/60 text-slate-700 dark:text-slate-300">
-                <span className="relative flex h-2 w-2 mr-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                Available for Opportunities
-              </span>
-            </motion.div>
+           
 
             {/* Main Header */}
             <motion.div variants={itemVariants} className="space-y-4">
@@ -86,6 +77,8 @@ const Hero = () => {
               </a>
               <a
                 href="https://drive.google.com/drive/folders/1mDOeVgMN3TmhWlo87TwsSleCU_C5nTmL?usp=drive_link"
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center justify-center space-x-2 px-6 py-3.5 rounded-xl glass-effect text-slate-800 dark:text-white font-medium hover:bg-slate-50 dark:hover:bg-slate-800/40 hover:scale-[1.03] active:scale-[0.98] transition-all duration-200"
               >
                 <Download className="h-4 w-4" />
@@ -153,7 +146,7 @@ const Hero = () => {
                     <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
                   </div>
                   <div className="space-y-1">
-                    <p className="text-slate-500">{"// tech_stack.json"}</p>
+                    <p className="text-slate-500">{"// tech_stack.js"}</p>
                     <p><span className="text-secondary-light">const</span> skills = [</p>
                     <p className="pl-4">"<span className="text-accent-light">FastAPI</span>", "<span className="text-accent-light">NodeJS</span>",</p>
                     <p className="pl-4">"<span className="text-accent-light">Python</span>", "<span className="text-accent-light">Docker</span>"</p>
